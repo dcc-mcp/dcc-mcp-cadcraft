@@ -278,7 +278,12 @@ def handoff(source, output, report):
     conflict = False
     try:
         store.publish(
-            source, channel_id="cadcraft-dxf", asset_id="metric-rectangle", format="dxf", expected_head_revision=0
+            source,
+            channel_id="cadcraft-dxf",
+            asset_id="metric-rectangle",
+            format="dxf",
+            mime="image/vnd.dxf",
+            expected_head_revision=0,
         )
     except AssetSyncConflictError:
         conflict = True

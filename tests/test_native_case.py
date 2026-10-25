@@ -1,10 +1,25 @@
 import copy
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from scripts import native_acceptance as case
 from scripts.cadcraft_case_client import McpClient
+
+
+def test_actual_public_asset_store_conflict_and_materialization_without_vendor(tmp_path):
+    source = tmp_path / "original.dxf"
+    source.write_bytes((Path(__file__).parent / "fixtures/metric-rectangle-v012.dxf").read_bytes())
+    output = tmp_path / "case"
+    output.mkdir()
+    report = {"checks": []}
+    materialized = case.handoff(source, output, report)
+    assert materialized.read_bytes() == source.read_bytes()
+    assert report["asset_sync"]["conflict_verified"] is True
+    assert report["asset_sync"]["revision"]["revision"] == 1
+    assert report["asset_sync"]["geometry"]["units"] == "mm"
+    assert len(report["checks"]) == 4 and all(row["ok"] for row in report["checks"])
 
 
 def provenance():

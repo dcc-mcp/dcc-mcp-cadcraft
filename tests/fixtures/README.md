@@ -4,6 +4,8 @@
 created by the audited official CADCraft 0.12.0 CLI in our first isolated Linux
 CI. It is data, not a vendor binary. SHA256:
 `56bb7d9e8c15609d36f2de5fe6f5b8f28ef38733f5961b3b91965904b97f5d06`.
+The scoped Git `-text` attribute preserves its native CRLF bytes on all systems.
+Do not normalize newlines or change the expected hash to accommodate a checkout.
 
 Origin: private `dcc-mcp/dcc-mcp-cadcraft` Actions run 40227321410, exact adapter
 commit `529603dc4234a6e3a9c55a66d00cbd5f042b1d2e`, artifact 12611666088.
