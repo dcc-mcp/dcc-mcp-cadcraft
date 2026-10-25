@@ -1,0 +1,16 @@
+DCC-MCP CADCraft independent adapter candidate
+Copyright (c) 2026 DCC-MCP contributors.
+
+Product-private MCP SDK session, owned-workspace, Core service, CLI discovery
+and Skill scaffolding reuse MIT-licensed DCC-MCP DeckCraft candidate helpers
+from this task's reviewed source; those in turn retain their documented
+MIT-licensed DCC-MCP provenance. There is no runtime Craft/sibling dependency
+and no new shared transport framework.
+
+The bounded static PNG validator reuses the separately MIT-licensed independent
+DCC-MCP LightCraft adapter helper from this task, without a runtime dependency.
+
+Official CADCraft v0.12.0 root code is MIT OR Apache-2.0. Its NOTICE separately
+describes acadrust (DWG) under MPL-2.0, optional craft-fonts under OFL-1.1 and
+ArtCraft marks under their own terms. No vendor executable, font, DWG corpus,
+model, proprietary asset or trademark logo is bundled by this adapter.
