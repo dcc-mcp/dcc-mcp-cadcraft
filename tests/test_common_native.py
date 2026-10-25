@@ -91,10 +91,18 @@ def test_idle_peer_eof_revokes_readiness_without_a_native_request(peer):
 def test_catalog_access_cannot_preserve_ready_after_idle_stdout_closed(peer, operation):
     session, log = peer("idle-eof")
     session.list_tools()
-    # Do not read state first: these methods must observe EOF on their own.
-    time.sleep(0.8)
-    with pytest.raises(RuntimeError, match="indeterminate"):
-        session.list_tools() if operation == "list" else session.describe_tool("inspect")
+    # Only the public catalog operation may observe EOF: no state read first.
+    # The fixture exits asynchronously after 0.5s; allow bounded scheduling
+    # latency rather than assuming its child and reader ran within one sleep.
+    deadline = time.monotonic() + 3
+    while True:
+        try:
+            session.list_tools() if operation == "list" else session.describe_tool("inspect")
+        except RuntimeError as exc:
+            assert "indeterminate" in str(exc)
+            break
+        assert time.monotonic() < deadline, "catalog access did not revoke readiness after peer EOF"
+        time.sleep(0.02)
     assert session.state == "indeterminate" and requests(log, "tools/call") == []
     session.close()
     assert session.state == "closed" and not session._thread.is_alive()

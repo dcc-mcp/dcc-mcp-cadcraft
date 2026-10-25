@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections import Counter
 from xml.etree import ElementTree as ET
 
 from .png import inspect_png
@@ -153,15 +154,27 @@ def _header(pairs):
     return _one(variables["$ACADVER"], 1)
 
 
-def _classes(pairs):
+def _classes(pairs, instance_counts):
     seen = set()
     for kind, values in _records(pairs):
-        require(kind == "CLASS" and len(values) == 6, "only the fixed native class declarations are admitted")
+        require(kind == "CLASS" and len(values) in {6, 7}, "only the fixed native class declarations are admitted")
         name = _one(values, 1)
         require(name in _CLASSES and name not in seen, "unreviewed or duplicate DXF class")
         cpp, proxy = _CLASSES[name]
+        # Pinned dxf_write.rs add_class_instance_counts runs after the initial
+        # six-field declarations and inserts group91 from actual record counts.
+        # Validate that metadata against these same bounded bytes, rather than
+        # accepting arbitrary counts or changing any geometry/appearance rule.
+        count = _one(values, 91)
+        require(len(values) == 6 + int(count is not None), "duplicate or missing native class field")
+        if count is not None:
+            require(
+                count == str(instance_counts.get(name, 0)),
+                "native class instance count must match actual records",
+            )
         require(
-            dict(values) == {1: name, 2: cpp, 3: "ObjectDBX Classes", 90: proxy, 280: "0", 281: "0"},
+            {code: value for code, value in values if code != 91}
+            == {1: name, 2: cpp, 3: "ObjectDBX Classes", 90: proxy, 280: "0", 281: "0"},
             "nondefault native class declaration",
         )
         seen.add(name)
@@ -180,7 +193,10 @@ def inspect_dxf(data: bytes) -> dict:
     sections = _sections(tags(data))
     version = _header(sections["HEADER"])
     if "CLASSES" in sections:
-        _classes(sections["CLASSES"])
+        instance_counts = Counter(
+            value.upper() for pairs in sections.values() for code, value in pairs if code == 0 and value != "CLASS"
+        )
+        _classes(sections["CLASSES"], instance_counts)
     model_owner, layer_names, block_names, block_handles = None, set(), set(), set()
     for kind, values in _records(sections.get("TABLES", [])):
         require(kind in _TABLE_RECORDS, "unreviewed symbol-table record")
