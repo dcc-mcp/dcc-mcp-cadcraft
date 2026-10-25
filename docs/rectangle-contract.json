@@ -1,0 +1,45 @@
+{
+  "upstream": "storytold/cadcraft",
+  "tag": "v0.12.0",
+  "source_commit": "bad1073fdf10a521949f6b542837b564719d0023",
+  "evidence_kind": "read-only exact source plus synthetic stdlib oracle; no native qualification",
+  "fixed_case": {
+    "create": {"tool": "execute", "arguments": {"command": "new", "params": {"metric": true, "template": "."}}},
+    "rectangle": {"tool": "execute", "arguments": {"command": "rectang", "params": {"p1": [10, 20], "p2": [30, 30]}}},
+    "expected_vertices": [[10, 20], [30, 20], [30, 30], [10, 30]],
+    "expected_entity_type": "LWPOLYLINE",
+    "expected_entity_count": 1,
+    "expected_width_mm": 20,
+    "expected_height_mm": 10,
+    "expected_area_mm2": 200,
+    "expected_perimeter_mm": 60,
+    "expected_header": {"$INSUNITS": {"group": 70, "value": 4}, "$MEASUREMENT": {"group": 70, "value": 1}, "$LUNITS": {"group": 70, "value": 2}},
+    "closure": {"group": 70, "required_bit": 1, "optional_non_geometry_bit": 128},
+    "zero_geometry": ["Z", "elevation", "thickness", "constant/per-vertex width", "bulge"],
+    "extrusion": [0, 0, 1],
+    "coordinate_tolerance_mm": 1e-9,
+    "length_tolerance_mm": 1e-8,
+    "area_tolerance_mm2": 1e-7
+  },
+  "scope": {
+    "DXF_physical_mm_semantics_proven_by_source": true,
+    "LUNITS_is_display_format_not_physical_unit": true,
+    "general_DXF_admission_security_parser": false,
+    "vendor_executed": false,
+    "native_fresh_process_reopen_verified": false,
+    "SVG_PDF_physical_scale_verified": false,
+    "STEP_STL_3D_kernel_capability": false
+  },
+  "source_references": [
+    {"path": "crates/doc/src/lib.rs", "lines": "138-154", "claim": "imperial inch-based versus new_metric millimetres; metric uses Header::metric"},
+    {"path": "crates/doc/src/header.rs", "lines": "117-166", "claim": "decimal LUNITS2; metric MEASUREMENT1 and INSUNITS4"},
+    {"path": "crates/engine/src/lib.rs", "lines": "752-760", "claim": "new_drawing(metric) selects metric or imperial Drawing"},
+    {"path": "crates/engine/src/cmd/file/template.rs", "lines": "32-45", "claim": "template '.' disables templates; explicit metric also bypasses default template"},
+    {"path": "crates/engine/src/cmd/draw.rs", "lines": "36-40", "claim": "rectang registry id, aliases and official p1/p2 parameter docs"},
+    {"path": "crates/engine/src/cmd/draw2.rs", "lines": "1573-1635", "claim": "closed rectangle; zero defaults; p2-p1 coordinate geometry"},
+    {"path": "crates/engine/src/cmd/helpers.rs", "lines": "22-28,66-104", "claim": "LwPolyline closed, no width/elevation/plinegen; default corners four plain vertices"},
+    {"path": "crates/io/src/dxf_write.rs", "lines": "251-295,344-375,669-693,2358-2372", "claim": "header integer group70, LWPOLYLINE vertex count90/closed70/coordinates10,20, optional nonzero42; model plus paper entities"},
+    {"path": "crates/io/src/dxf_read.rs", "lines": "291-340,1318-1366,1689-1714", "claim": "reads vertices/closure, stored header integers; missing INSUNITS resets to unitless0"},
+    {"path": "crates/mcp/src/tools.rs", "lines": "13-32,129", "claim": "execute schema and registry discovery, inspect/query, bounded render parameters; new_drawing metric false default"}
+  ]
+}

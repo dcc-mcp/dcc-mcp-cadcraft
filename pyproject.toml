@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dcc-mcp-cadcraft"
+version = "0.1.0.dev0"
+description = "Independent Core-backed bounded 2D adapter for official CADCraft MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["dcc-mcp-core>=0.20.44,<0.21.0", "mcp>=1.30,<2", "jsonschema>=4.18,<5", "referencing>=0.30,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "build>=1.2", "twine>=6"]
+native-test = ["pillow>=10,<13", "pypdf>=5,<7"]
+
+[project.scripts]
+dcc-mcp-cadcraft = "dcc_mcp_cadcraft.cli:main"
+
+[project.entry-points."dcc_mcp.adapters"]
+cadcraft = "dcc_mcp_cadcraft:CadCraftMcpServer"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dcc_mcp_cadcraft"]
+artifacts = ["src/dcc_mcp_cadcraft/skills/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
