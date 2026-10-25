@@ -1,0 +1,38 @@
+{
+  "repository": "storytold/cadcraft",
+  "tag": "v0.12.0",
+  "source_commit": "bad1073fdf10a521949f6b542837b564719d0023",
+  "archive": "cadcraft-0.12.0-linux-x86_64.tar.gz",
+  "archive_bytes": 61176441,
+  "archive_sha256": "6ae27b9eabc3608caef356a00f69b9fdccbf1e408d6308b5614b6e6b256308de",
+  "checksum_file_sha256": "ab899bc977efcfdd6c99c2afb7d31bb99997d3f0758b0d412584592158c7258d",
+  "cli_member": "cadcraft-0.12.0-linux-x86_64/bin/cadcraft-cli",
+  "cli_bytes": 49927616,
+  "cli_sha256": "95537c361049748a2dac28fee7abdeb4b126249f2cd0dca24c92e4199ddf2651",
+  "root_code_license": "MIT OR Apache-2.0",
+  "license_receipts": {
+    "LICENSE-MIT": "54b0fc87ed7b61b59c20340070dd2b8c7f9d0b53795347819c3bd7c67ea2508a",
+    "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "NOTICE": "cdfbfa6606bc6c389758cfdc5addeccb47a2a2cc7bfb7fcc4be9a2b783bd1561"
+  },
+  "component_terms": [
+    "acadrust (DWG) MPL-2.0, separate unmodified library",
+    "optional craft-fonts OFL-1.1",
+    "ArtCraft names/logos separate trademark terms"
+  ],
+  "occt_dependency_present_in_pinned_source": false,
+  "step_stl_export_supported": false,
+  "launch_arguments": [
+    "mcp"
+  ],
+  "automation_root_flags_supported": false,
+  "lisp_support_dir_default": null,
+  "local_archive_audit": {
+    "method": "stream hashing only",
+    "vendor_file_written": false,
+    "vendor_executed": false
+  },
+  "native_qualification": "pending exact-head independent Linux CI",
+  "scope": "original bounded 2D metric rectangle; no solids, GUI or downstream DCC consumer",
+  "oracle_sha256": "13affd9557e10fafc7ad35a53487158ec4c7b140bcf7fa613405bacd9398229a"
+}
