@@ -26,3 +26,44 @@ ICC/OCIO equivalence or successful import in Blender, Nuke or another DCC.
 The new independent package must earn its own exact-source CI result. Code is
 MIT; official runtime component/font/mark terms remain separate. No vendor is
 bundled, installed or run locally, and there is no release/publisher workflow.
+
+## Install and enable the official CLI
+
+`dccmcp` is the standard installation and enablement path for shell-capable
+agents. The installer also provides `dcc-mcp-cli` as a compatibility alias.
+Review the installer before running it. On Linux or macOS:
+
+```bash
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+```
+
+On Windows PowerShell:
+
+```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+```
+
+Keep the CLI current with `dccmcp update check` and `dccmcp update apply`.
+Use the CLI to discover hosts and tools, review the returned JSON plan, and
+then execute an approved installation:
+
+```bash
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "cadcraft metric rectangle" --dcc-type cadcraft
+dccmcp describe <tool-slug>
+dccmcp install --dcc-type cadcraft --json
+dccmcp install --dcc-type cadcraft --execute --json
+```
+
+This adapter needs `dcc-mcp-core` 0.22.2 or newer and the approved shared
+DCC-MCP Runtime for Python dependencies. The Core project keeps its existing
+Python 3.7 compatibility declaration; this bounded CADCraft candidate itself
+uses Python 3.10 or newer because the audited native qualification code needs
+that language level. See the
+[adapter install runbook](https://dcc-mcp.github.io/dcc-mcp-core/guide/adapter-install-sop)
+for verification, upgrade and removal steps.
