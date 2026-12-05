@@ -1,0 +1,2 @@
+# Preserve the exact original native qualification fixture on every platform.
+tests/fixtures/metric-rectangle-v012.dxf -text
